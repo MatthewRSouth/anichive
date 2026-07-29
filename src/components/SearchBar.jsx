@@ -1,4 +1,5 @@
 import '../styles/searchBar.css';
+
 export default function SearchBar({ onQueryChange, query }) {
     return (
         <div className="search-bar-container">

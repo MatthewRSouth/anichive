@@ -107,7 +107,7 @@ export default App;
 function DiscoverView({ handleOpenModal }) {
     return (
         <div>
-            <Hero></Hero>
+            <Hero onOpenModal={handleOpenModal}></Hero>
             <NowAiring onOpenModal={handleOpenModal}></NowAiring>
             <TopAnime onOpenModal={handleOpenModal}></TopAnime>
         </div>

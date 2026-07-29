@@ -4,10 +4,12 @@ import { topAnimeUrl } from '../api/jikan';
 import { convertRating } from '../utils/format';
 import Loading from './Loading';
 import ErrorMessage from './ErrorMessage';
+import { normalizeAnimeDetails } from '../utils/apiNormalizer';
 
-export default function Hero() {
+export default function Hero({ onOpenModal }) {
     const { data, loading, error } = useFetch(topAnimeUrl(1));
-    const bestAnime = data?.data?.[0];
+    const raw = data?.data?.[0];
+    const bestAnime = raw ? normalizeAnimeDetails(raw) : null;
 
     if (loading) return <Loading />;
     if (error) return <ErrorMessage message={error.message} />;
@@ -17,22 +19,18 @@ export default function Hero() {
         <div className="hero-container">
             <div className="hero-poster">
                 <img
-                    src={bestAnime?.images?.jpg?.image_url}
+                    src={bestAnime?.imageUrl}
                     alt={`${bestAnime?.title}'s poster`}
                     className="hero-poster-img"
                 />
             </div>
             <div className="hero-info-container">
                 <div className="anime-info">
-                    <h1 className="anime-title">
-                        {bestAnime?.title_english}
-                    </h1>
+                    <h1 className="anime-title">{bestAnime?.titleEnglish}</h1>
                     <p className="anime-jpn-title">
-                        {bestAnime?.title_japanese}
+                        {bestAnime?.titleJapanese}
                     </p>
-                    <p className="anime-synposis">
-                        {bestAnime?.synopsis}
-                    </p>
+                    <p className="anime-synposis">{bestAnime?.synopsis}</p>
                 </div>
                 <hr />
                 <div className="anime-ratings">
@@ -56,8 +54,9 @@ export default function Hero() {
                     ))}
                 </div>
                 <div className="hero-buttons-container">
-                    <button>Open Dossier</button>
-                    <button>Rate</button>
+                    <button onClick={() => onOpenModal(bestAnime.id)}>
+                        Open Dossier
+                    </button>
                 </div>
             </div>
         </div>

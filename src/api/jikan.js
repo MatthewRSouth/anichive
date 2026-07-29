@@ -1,4 +1,4 @@
-const BASE_URL = 'https://api.jikan.moe/v4';
+const BASE_URL = 'https://api.tenrai.org/v1';
 
 export function searchAnimeUrl(query, page, limit) {
     return `${BASE_URL}/anime?q=${encodeURIComponent(query)}&page=${page}&limit=${limit}`;
