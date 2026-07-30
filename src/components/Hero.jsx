@@ -34,15 +34,13 @@ export default function Hero({ onOpenModal }) {
                 </div>
                 <hr />
                 <div className="anime-ratings">
-                    <small className="label">SCORE</small>
+                    <p className="label">SCORE</p>
                     {convertRating(bestAnime?.score)}
                     <span>/10</span>
-                    <small className="label">RANK</small>
-                    <span>#</span>
-                    {bestAnime?.rank}
-                    <small className="label">YEAR</small>
+                    <p className="label">RANK</p>#{bestAnime?.rank}
+                    <p className="label">YEAR</p>
                     <p>{bestAnime?.year}</p>
-                    <small className="label">EPS</small>
+                    <p className="label">EPS</p>
                     <p>{bestAnime?.episodes}</p>
                 </div>
                 <hr />
@@ -53,11 +51,13 @@ export default function Hero({ onOpenModal }) {
                         </span>
                     ))}
                 </div>
-                <div className="hero-buttons-container">
-                    <button onClick={() => onOpenModal(bestAnime.id)}>
-                        Open Dossier
-                    </button>
-                </div>
+
+                <button
+                    className=" bg-black text-white rounded-lg p-4 max-w-30"
+                    onClick={() => onOpenModal(bestAnime.id)}
+                >
+                    Open Dossier
+                </button>
             </div>
         </div>
     );
