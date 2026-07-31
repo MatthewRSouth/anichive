@@ -18,9 +18,9 @@ export default function NowAiring({ onOpenModal }) {
                 <h1>Now Airing</h1>
             </div>
 
-            <div className=" container-lg grid grid-cols-6">
+            <div className="anime-list-container">
                 {airingResults.map((anime) => (
-                    <div className="list-none flex justify-center">
+                    <div className="anime-item">
                         <AnimeCard
                             anime={anime}
                             key={anime.mal_id}

@@ -15,9 +15,9 @@ export default function TopAnime({ onOpenModal }) {
         <div ref={ref}>
             <div>Top Anime</div>
 
-            <div className=" container-lg grid grid-cols-6">
+            <div className="anime-list-container">
                 {results.map((anime) => (
-                    <div className="list-none flex justify-center">
+                    <div className="anime-item">
                         <AnimeCard
                             anime={anime}
                             key={anime.mal_id}
@@ -42,9 +42,9 @@ function TopAiringAnime({ onOpenModal }) {
     return (
         <div ref={ref}>
             <div>Top Airing Anime</div>
-            <div className=" container-lg grid grid-cols-6">
+            <div className="anime-list-container">
                 {airingResults.map((anime) => (
-                    <div className="list-none flex justify-center">
+                    <div className="anime-item">
                         <AnimeCard
                             anime={anime}
                             key={anime.mal_id}

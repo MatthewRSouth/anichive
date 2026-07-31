@@ -248,13 +248,17 @@ function Recommendations({ selectedAnimeId, onOpenModal }) {
 
     return (
         <ul className="anime-list-container">
-            {recResults.map((anime) => (
-                <AnimeCard
-                    anime={anime}
-                    key={anime.mal_id}
-                    onOpenModal={onOpenModal}
-                />
-            ))}
+            {recResults.length === 0 ? (
+                <span className="font-bold">Check back later!</span>
+            ) : (
+                recResults.map((anime) => (
+                    <AnimeCard
+                        anime={anime}
+                        key={anime.mal_id}
+                        onOpenModal={onOpenModal}
+                    />
+                ))
+            )}
         </ul>
     );
 }
