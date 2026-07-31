@@ -28,9 +28,6 @@ export default function AnimeCard({ anime, onOpenModal }) {
                 <span className="anime-item-title headlines">
                     <strong>{anime.title}</strong>
                 </span>
-                {rating && (
-                    <span className="anime-item-rating">{rating}/10</span>
-                )}
             </div>
             {(anime.type || anime.year || anime.episodes) && (
                 <div className="anime-item-sub-info labels">
@@ -38,6 +35,7 @@ export default function AnimeCard({ anime, onOpenModal }) {
                     {anime.episodes && `${anime.episodes}EP`}
                 </div>
             )}
+            {rating && <span className="anime-item-rating">{rating}/10</span>}
         </li>
     );
 }

@@ -337,7 +337,6 @@
     }
 }
 
-/* ── iPhone SE / Mobile (≤ 767px) ───────────────────────────── */
 @media (max-width: 767px) {
     .modal-window {
         grid-template-columns: 1fr;
@@ -364,6 +363,7 @@
         max-width: 200px;
         height: auto;
         justify-self: center;
+        margin-bottom: 15px;
     }
     .modal-middle-container {
         grid-area: middle;
@@ -384,7 +384,7 @@
     .modal-english-title {
         font-size: clamp(18px, 5vw, 28px);
     }
-    /* score buttons: fill available width instead of fixed 60px */
+
     .numbers {
         gap: 2px;
     }
